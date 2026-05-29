@@ -1,0 +1,61 @@
+# ============================================================
+# Hybrid TS Forecasting — MTech Final Project
+# ============================================================
+# Install: pip install -r requirements.txt
+#
+# This pulls CPU-default PyTorch. The code auto-detects the best
+# available device (CUDA > MPS > CPU) at runtime.
+#
+# For Google Colab (CUDA): PyTorch comes pre-installed with GPU.
+#   Just do: pip install -r requirements.txt
+#
+# For Mac (MPS): Default pip torch includes MPS support since 2.0.
+#   Just do: pip install -r requirements.txt
+# ============================================================
+
+# --- Core Deep Learning ---
+torch
+torchvision
+torchaudio
+
+# --- Data & Numerical ---
+numpy
+pandas
+scipy
+
+# --- Financial Data ---
+yfinance                    # OHLCV download (NIFTY50, S&P500)
+# --- ML Utilities ---
+scikit-learn
+statsmodels                 # ARIMA baseline, statistical tests (ADF, etc.)
+
+# --- Time Series Specific ---
+arch                        # GARCH models, volatility modeling
+pmdarima                    # Auto-ARIMA baseline
+
+# --- Probabilistic Evaluation ---
+properscoring               # CRPS (Continuous Ranked Probability Score)
+
+# --- Visualization ---
+matplotlib
+seaborn
+
+# --- Training Utilities ---
+tqdm
+tensorboard                 # Training curve visualization
+
+# --- Experiment Management ---
+mlflow                      # Experiment tracking, model registry
+
+# --- Configuration ---
+PyYAML
+
+# --- Testing ---
+pytest
+
+# --- Jupyter ---
+notebook
+ipykernel
+
+# --- XAI (Tier 3 — optional, for verification only) ---
+captum                    # Uncomment to verify integrated gradients

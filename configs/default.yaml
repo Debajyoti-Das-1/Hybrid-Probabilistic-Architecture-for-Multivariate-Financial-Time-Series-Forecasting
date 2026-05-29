@@ -1,0 +1,71 @@
+model:
+  d_model: 128
+  d_t: 16
+  T: 128
+  k: 5
+  n_feat_out: 4
+
+  tcn:
+    layers: 4
+    kernel_size: 3
+    dropout: 0.35  # Intervention 3: increased from 0.2 to discourage TCN gate dominance
+
+  attention:
+    heads: 4
+    layers: 2
+    dropout: 0.1
+
+  bilstm:
+    layers: 2
+    hidden_size: 64
+    dropout: 0.2
+
+  fusion: "cross_attention"
+  cross_attention_heads: 2
+
+  # U1: Gated volatility memory
+  volatility_memory: true
+  vol_memory_hidden: 32
+
+  # U2: Regime-conditioned fusion
+  regime_conditioned_fusion: true
+  regime_gate_temperature: 1.0
+
+  # U3: Feature dependency GNN
+  feature_graph: true
+  feature_graph_dropout: 0.1
+
+  # U4: Temporal patching
+  use_patch_attention: true
+  patch_size: 16
+
+training:
+  batch_size: 64
+  max_epochs: 150
+  lr: 1.0e-3
+  weight_decay: 1.0e-5
+  warmup_epochs: 5
+  grad_clip: 1.0
+  early_stopping_patience: 20      # was 10 — gives BiLSTM time to assert
+  tcn_lr_scale: 0.3                # Intervention 1: TCN LR = 3e-4; others = 1e-3
+
+loss:
+  lambda_nll: 0.5                  # was 0.5 --> 1.0 --> 0.7 --> 0.5
+  lambda_regime: 0.3               # was 0.1 — Pareto-optimal from grid search
+  lambda_reg: 1.0e-5
+  lambda_early_regime: 0.01
+  lambda_gate_entropy: 0.05        # Intervention 2: gate entropy bonus weight
+  lambda_sigma_reg: 0.0        # new,  was 2.0 --> 0.5
+  sigma_floor: 0.009           # new
+
+walk_forward_folds: 5
+
+data:
+  ticker: "IBM"
+  start_date: "1962-01-01"
+  end_date: "2025-12-31"
+  train_frac: 0.70
+  val_frac: 0.15
+  test_frac: 0.15
+  regime_threshold: 0.05
+  regime_lookahead: 20

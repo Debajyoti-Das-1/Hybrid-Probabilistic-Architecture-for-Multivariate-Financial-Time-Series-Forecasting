@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+project_env/
+venv/
+.env/
+.env
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# pytest
+.pytest_cache/
+
+# Data and outputs
+outputs/
+outputs/checkpoints/
+outputs/logs/
+outputs/figures/
+outputs/results/
+
+# Logs
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# Ignore notebooks or data caches if any
+*.sqlite
+*.db
